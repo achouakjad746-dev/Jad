@@ -1,0 +1,61 @@
+:root {
+  --bg: #0f1115;
+  --panel: #181b22;
+  --text: #e8eaf0;
+  --muted: #8b90a0;
+  --accent: #4f8cff;
+  --good: #3ecf8e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header, main, footer { max-width: 900px; margin: 0 auto; padding: 1rem; }
+h1 { margin: 0.5rem 0 0; font-size: 1.6rem; }
+h2 { font-size: 1rem; color: var(--muted); margin: 0 0 0.5rem; }
+.sub { color: var(--muted); margin: 0.25rem 0 0; }
+
+.stage {
+  position: relative;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.status {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); text-align: center; padding: 1rem;
+}
+.status.hidden { display: none; }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+  margin: 1rem 0;
+}
+button, select {
+  background: var(--panel); color: var(--text);
+  border: 1px solid #2a2f3a; border-radius: 8px;
+  padding: 0.5rem 0.9rem; font-size: 0.95rem; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
+#startBtn { background: var(--accent); border-color: var(--accent); }
+label { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.9rem; }
+
+.results, .log { background: var(--panel); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+#predictions { margin: 0; padding-left: 1.2rem; }
+#predictions li { margin: 0.4rem 0; }
+.bar { height: 6px; background: #2a2f3a; border-radius: 3px; margin-top: 3px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--good); }
+.fps { float: right; font-weight: normal; font-variant-numeric: tabular-nums; }
+
+#log { list-style: none; margin: 0; padding: 0; max-height: 180px; overflow-y: auto; font-size: 0.85rem; }
+#log li { padding: 0.2rem 0; border-bottom: 1px solid #22262f; color: var(--muted); }
+#log li b { color: var(--text); }
+
+footer { color: var(--muted); font-size: 0.8rem; }

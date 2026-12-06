@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cam Feed AI Classifier</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Cam Feed AI Classifier</h1>
+    <p class="sub">Live image classification in your browser. Video never leaves your device.</p>
+  </header>
+
+  <main>
+    <section class="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="status" class="status">Press <b>Start camera</b> to begin.</div>
+    </section>
+
+    <section class="controls">
+      <button id="startBtn">Start camera</button>
+      <button id="pauseBtn" disabled>Pause</button>
+      <button id="snapBtn" disabled>Snapshot</button>
+      <label>Camera
+        <select id="cameraSelect" disabled></select>
+      </label>
+      <label>Min confidence
+        <input id="threshold" type="range" min="0" max="100" value="10" />
+        <span id="thresholdVal">10%</span>
+      </label>
+    </section>
+
+    <section class="results">
+      <h2>Predictions <span id="fps" class="fps"></span></h2>
+      <ol id="predictions"></ol>
+    </section>
+
+    <section class="log">
+      <h2>Detection log</h2>
+      <ul id="log"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Model: MobileNet v2 (ImageNet, 1000 classes) via TensorFlow.js.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
