@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.csv
+snapshot-*.png
+factory/data*/
+factory/demo/videos/
+*.pt

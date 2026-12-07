@@ -1,0 +1,57 @@
+# Demo: two sample videos stand in for factory cameras.
+# Get the videos first:  ./demo/get_demo_videos.sh
+# Run:                   python -m factory_monitor --config config.demo.yaml
+site_name: "Demo factory"
+timezone: "Africa/Casablanca"
+storage_dir: "data-demo"
+retention_days: 7
+model: "yolo11n.pt"
+device: "auto"
+confidence: 0.4
+
+web:
+  host: "0.0.0.0"
+  port: 8080
+  username: "admin"
+  password: "demo-only-password"
+
+# Treat every hour as working time, so the demo shows station statistics.
+shifts:
+  - days: [mon, tue, wed, thu, fri, sat, sun]
+    start: "00:00"
+    end: "00:00"
+
+cameras:
+  - id: floor
+    name: "Production floor (demo)"
+    source: "demo/videos/worker-zone-detection.mp4"
+    loop: true
+    process_fps: 5
+    zones:
+      - id: station-a
+        name: "Station A"
+        type: station
+        idle_alert_minutes: 1
+        polygon: [[0.05, 0.42], [0.36, 0.36], [0.52, 0.74], [0.20, 0.90]]
+      - id: station-b
+        name: "Station B"
+        type: station
+        idle_alert_minutes: 1
+        polygon: [[0.52, 0.50], [0.80, 0.44], [0.97, 0.70], [0.62, 0.86]]
+
+  - id: door
+    name: "Side door (demo)"
+    source: "demo/videos/people-detection.mp4"
+    loop: true
+    process_fps: 5
+    zones:
+      - id: exit
+        name: "Side door"
+        type: exit
+        clip_all: true
+        polygon: [[0.00, 0.45], [0.22, 0.45], [0.22, 1.00], [0.00, 1.00]]
+      - id: stock
+        name: "Stock corner"
+        type: restricted
+        always_alert: true
+        polygon: [[0.72, 0.45], [0.95, 0.45], [0.95, 0.70], [0.72, 0.70]]
