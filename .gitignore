@@ -5,3 +5,5 @@ snapshot-*.png
 factory/data*/
 factory/demo/videos/
 *.pt
+factory/config.yaml
+factory/*.local.yaml
