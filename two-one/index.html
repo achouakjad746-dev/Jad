@@ -4,192 +4,260 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two One Clothing</title>
-<meta name="claude:search" content="Company website for Two One Clothing, a menswear manufacturer in Casablanca, Morocco that makes jackets, suits, coats and pants for European brands. Visitors read the company history, production capacity, equipment, principles and references, and find contact details. Clean navy and white corporate layout with tailoring photography and client logos.">
+<meta name="claude:search" content="Company website for Two One Clothing, a menswear manufacturer in Casablanca, Morocco that makes jackets, suits, coats and pants for European brands. Visitors read the history, production capacity, equipment, principles and references, and find contact details. Dark premium design with animated gradients, frosted-glass panels, counters and a scrolling client-logo strip.">
 <meta name="description" content="Two One Clothing — manufacturer of men's coats, jackets and pants in Casablanca, Morocco, since 2000. Ready-to-wear and work wear for European brands.">
+<meta name="theme-color" content="#050a2f">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: formal, confident, quiet — a menswear maker speaking to buyers.
-   IDEA: a tailor's technical file — measured rules, clean specs, figures set like a size chart.
-   PICTURE: full-bleed tailoring photography; machines and capacity set as large figures.
-   COLOUR and TYPE: brand navy #091154 dominant, white ground, logo cyan #03b8ec as the one sharp accent; Plus Jakarta Sans.
-   LAYOUT: one column of full-width bands, 1200px content, grids that stack under 600px. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#070b2b);--alt:light-dark(#f3f5fa,#0c1240);--ink:light-dark(#0b1033,#eef1fb);
---muted:light-dark(#4a5175,#a9b0d3);--line:light-dark(#dde1ee,#1f2763);--navy:#091154;--navy2:#0b166b;
---cyan:#03b8ec;--link:light-dark(#0a6fa0,#5fd3f6);--card:light-dark(#ffffff,#0e1548)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: premium, confident, precise — a high-end menswear maker speaking to European buyers.
+   IDEA: a midnight showroom — tailoring lit by cool light, details behind frosted glass.
+   PICTURE: tailoring photography framed in glass, figures that count up, a moving strip of client marques.
+   COLOUR and TYPE: brand navy #050a2f→#091154 ground, logo cyan #03b8ec with royal blue #3b5bff as the light; Plus Jakarta Sans.
+   LAYOUT: full-width bands, 1200px content, bento grids, everything stacks to one column under 640px. */
+:root{color-scheme:dark;--bg:#040827;--ink:#eef2ff;--muted:#a7b1da;--dim:#7c87b8;
+--cyan:#03b8ec;--blue:#3b5bff;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);
+--edge:rgba(255,255,255,.12);--edge2:rgba(255,255,255,.22);--r:20px;--grad:linear-gradient(120deg,#03b8ec 0%,#5b7cff 55%,#a5b4ff 100%)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-a{color:var(--link)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(3,184,236,.35)}
 .wrap{max-width:1200px;margin:0 auto}
-.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
-.alt{background:var(--alt)}
-h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em}
-h3{font-size:20px;font-weight:700}
-p{margin:0 0 1em;max-width:68ch}
-.lead{font-size:18px;color:var(--muted)}
-.kicker{display:flex;align-items:center;gap:12px;color:var(--link);font-weight:700;font-size:15px;margin-bottom:14px}
-.kicker::before{content:"";width:28px;height:2px;background:var(--cyan)}
-.head{margin-bottom:clamp(32px,4vw,52px)}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:99;background:#fff;color:#091154;padding:10px 14px}
+.band{position:relative;padding:clamp(72px,10vw,140px) max(5vw,20px)}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.025em}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:66ch}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted)}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px;font-weight:600;color:#cfd7ff;margin-bottom:22px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(3,184,236,.18),0 0 14px var(--cyan)}
+.head{margin-bottom:clamp(36px,5vw,64px);max-width:760px}
+.head.c{margin-inline:auto;text-align:center}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:99;background:#fff;color:#050a2f;padding:10px 14px}
 
-/* header */
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:24px;padding:12px max(5vw,20px);max-width:1290px;margin:0 auto}
-.logo img{height:44px;width:auto}
+/* ambient background */
+.amb{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(1200px 700px at 80% -10%,#0d1a7a 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#071a5c 0%,transparent 60%),var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.o1{width:520px;height:520px;background:#1438ff;top:-120px;right:-80px;animation:float1 22s ease-in-out infinite}
+.o2{width:420px;height:420px;background:#03b8ec;top:45%;left:-160px;opacity:.28;animation:float2 26s ease-in-out infinite}
+.o3{width:380px;height:380px;background:#4b2dff;bottom:-140px;right:20%;opacity:.3;animation:float1 30s ease-in-out infinite reverse}
+.amb::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,80px) scale(1.12)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(90px,-60px)}}
+
+/* glass */
+.glass{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 24px 60px -24px rgba(0,0,0,.6)}
+.spot{overflow:hidden;isolation:isolate;transition:border-color .3s}
+.spot::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(3,184,236,.16),transparent 45%);opacity:0;transition:opacity .35s}
+.spot:hover::before{opacity:1}
+.spot:hover{border-color:var(--edge2)}
+
+/* nav */
+header{position:fixed;top:14px;left:0;right:0;z-index:60;padding:0 max(3vw,12px)}
+.bar{position:relative;max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 22px;border-radius:999px;transition:background .3s,border-color .3s,box-shadow .3s;border:1px solid transparent}
+header.s .bar{background:rgba(8,14,58,.55);border-color:var(--edge);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 12px 40px -12px rgba(0,0,0,.6)}
+.logo img{height:38px;width:auto;filter:brightness(0) invert(1)}
 nav{margin-left:auto}
-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-nav a{display:block;padding:10px 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
-nav a:hover{background:var(--alt);color:var(--link)}
-.tel{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;transition:background .2s}
-.tel:hover{background:var(--navy2)}
-.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:44px;height:44px;cursor:pointer}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{filter:brightness(0) invert(1)}}
-:root[data-theme=dark] .logo img{filter:brightness(0) invert(1)}
+nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:#c9d1f5;transition:color .2s,background .2s}
+nav a:hover,nav a.on{color:#fff;background:rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--grad);color:#050a2f;box-shadow:0 10px 30px -8px rgba(3,184,236,.6)}
+.b1:hover{box-shadow:0 16px 40px -8px rgba(3,184,236,.75)}
+.b2{background:var(--glass);border:1px solid var(--edge2);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.b2:hover{background:var(--glass2)}
+.bar .btn{min-height:44px;padding:10px 18px}
+.menu{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:#fff;cursor:pointer;place-items:center}
 
 /* hero */
-.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;background:var(--navy)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,47,.92) 0%,rgba(9,17,84,.7) 45%,rgba(9,17,84,.1) 100%)}
-.hero .in{position:relative;z-index:1;padding:clamp(56px,10vw,120px) max(5vw,20px);max-width:1290px;margin:0 auto;width:100%}
-.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.03em;max-width:12ch}
-.hero .tag{font-size:clamp(17px,2vw,21px);color:#d6dcf5;margin:18px 0 30px;max-width:46ch}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:140px max(5vw,20px) 90px}
+.hg{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,5vw,72px);align-items:center;width:100%}
+.hero h1{font-size:clamp(42px,6.2vw,82px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block}
+.hero .lead{margin:24px 0 34px;max-width:50ch}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-1px)}
-.b1{background:var(--cyan);color:#06102f}.b1:hover{background:#3fcbf3}
-.b2{border:1.5px solid rgba(255,255,255,.55);color:#fff}.b2:hover{background:rgba(255,255,255,.1)}
-.facts{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,64px);margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:1px solid rgba(255,255,255,.22)}
-.facts b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1}
-.facts span{color:#c3cbee;font-size:14px}
+.hv{position:relative;aspect-ratio:4/5;max-height:640px}
+.frame{position:absolute;inset:0;padding:10px;border-radius:28px}
+.frame .ph{width:100%;height:100%;border-radius:20px;overflow:hidden;position:relative}
+.frame img{width:100%;height:115%;object-fit:cover;object-position:50% 20%}
+.frame .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,8,39,.55))}
+.ring{position:absolute;inset:-1px;border-radius:28px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#03b8ec 80%,#5b7cff 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.float.glass{background:linear-gradient(160deg,rgba(14,22,80,.78),rgba(8,14,58,.62))}
+.float{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px}
+.float b{font-size:26px;font-weight:800;line-height:1;display:block;letter-spacing:-.02em}
+.float span{font-size:13px;color:var(--muted);font-weight:600}
+.float .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(3,184,236,.15);color:var(--cyan);flex:none}
+.f1{left:-36px;top:14%}.f2{right:-28px;top:46%}.f3{left:8%;bottom:-26px}
+.scroll-cue{position:absolute;left:50%;bottom:22px;margin-left:-13px;width:26px;height:42px;border:1.5px solid var(--edge2);border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cyan);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
-/* grids */
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:center}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.photo{border-radius:14px;overflow:hidden;background:var(--alt)}
-.photo img{width:100%;height:100%;object-fit:cover}
-.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.list li{display:flex;gap:12px;align-items:flex-start}
-.list li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--cyan)}
-.markets{display:grid;gap:14px;margin-top:8px}
-.markets div{padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--navy);border-radius:10px;background:var(--card)}
-:root[data-theme=dark] .markets div{border-left-color:var(--cyan)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .markets div{border-left-color:var(--cyan)}}
+/* marquee */
+.mq{padding:34px 0;border-block:1px solid var(--edge);background:rgba(255,255,255,.02)}
+.mq p{text-align:center;color:var(--dim);font-size:14px;font-weight:600;margin:0 auto 22px;padding:0 20px}
+.track{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.row{display:flex;align-items:center;gap:72px;padding:0 72px 0 0;margin:0;flex:none;animation:mq 38s linear infinite;list-style:none}
+.track:hover .row{animation-play-state:paused}
+.row img{height:34px;width:auto;max-width:150px;object-fit:contain;filter:brightness(0) invert(1);opacity:.62;transition:opacity .3s}
+.row img:hover{opacity:1}
+@keyframes mq{to{transform:translateX(-100%)}}
 
-/* field + products */
-.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,5vw,72px);align-items:start}
-.big{font-size:clamp(56px,8vw,104px);font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--navy)}
-:root[data-theme=dark] .big{color:var(--cyan)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--cyan)}}
-.prod figure{margin:0}
-.prod .photo{aspect-ratio:4/5}
-.prod figcaption{margin-top:14px;font-weight:700;font-size:20px}
+/* layouts */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px);align-items:center}
+.markets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.markets .glass{padding:22px}
+.markets small{display:block;color:var(--cyan);font-weight:700;font-size:13px;margin-bottom:8px}
+.pic{border-radius:24px;overflow:hidden;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}
+.tall{aspect-ratio:4/5}
+.badge{position:absolute;left:18px;bottom:18px;right:18px;padding:16px 20px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.badge b{font-size:15px}.badge span{color:var(--muted);font-size:14px}
+
+/* products */
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.big{font-size:clamp(84px,13vw,168px);font-weight:800;line-height:.9;letter-spacing:-.06em}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.prod{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;background:#e9ecf5;text-decoration:none;display:block}
+.prod img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.prod:hover img{transform:scale(1.06)}
+.prod::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(4,8,39,.85))}
+.prod .lbl{position:absolute;z-index:1;left:16px;right:16px;bottom:16px;padding:14px 18px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+.prod .lbl svg{transition:transform .3s}.prod:hover .lbl svg{transform:translateX(4px)}
 
 /* production */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px}
-.steps div{background:var(--card);padding:22px 20px;font-weight:700;font-size:18px}
-.steps small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-bottom:6px}
-.cap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.cap div{background:var(--navy);color:#fff;border-radius:14px;padding:clamp(24px,3vw,36px)}
-.cap b{display:block;font-size:clamp(44px,6vw,72px);font-weight:800;line-height:1;letter-spacing:-.03em}
-.cap .u{font-size:18px;font-weight:700;margin:10px 0 4px}
-.cap span{color:#c3cbee}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.line{position:absolute;top:31px;left:12.5%;right:12.5%;height:2px;background:var(--edge)}
+.line i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(var(--p,1))}
+.step{text-align:center;position:relative}
+.dot{width:62px;height:62px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(160deg,#16236f,#0a1350);border:1px solid var(--edge2);box-shadow:0 0 0 6px rgba(3,184,236,.06),0 10px 30px -10px rgba(3,184,236,.5)}
+.step h3{font-size:20px}
+.cap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.cap .glass{padding:clamp(26px,3.4vw,44px)}
+.num{font-size:clamp(56px,7.6vw,104px);font-weight:800;line-height:.95;letter-spacing:-.05em}
+.cap h3{font-size:22px;margin:14px 0 6px}
+.cap p{color:var(--muted);margin:0 0 22px}
+.lines{display:flex;gap:8px}
+.lines i{flex:1;height:8px;border-radius:4px;background:var(--grad);box-shadow:0 0 18px rgba(3,184,236,.45)}
+.lines i.off{background:rgba(255,255,255,.08);box-shadow:none}
 
-/* cards */
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
-.ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--alt);color:var(--link);margin-bottom:18px}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}.card .ico{margin:0}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:22px;color:#fff;background:linear-gradient(150deg,rgba(3,184,236,.35),rgba(59,91,255,.25));border:1px solid var(--edge2);box-shadow:0 8px 24px -8px rgba(3,184,236,.5)}
 .ico svg{width:24px;height:24px}
-.card p{margin:8px 0 0;color:var(--muted)}
-.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.intro{grid-column:span 2;padding:clamp(28px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center}
+.intro p{color:var(--muted);margin:16px 0 0}
+.str{grid-column:span 2;padding:clamp(28px,3.4vw,40px)}
+.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.ticks li{display:flex;gap:14px;align-items:flex-start;color:#dfe5ff}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:rgba(3,184,236,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2303b8ec' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-9'/%3E%3C/svg%3E") center/12px no-repeat;border:1px solid rgba(3,184,236,.4)}
+.strimg{grid-column:span 2;grid-row:span 2;min-height:340px;border-radius:var(--r)}
 
-/* jackets services */
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
-.svc div{padding:18px 0;border-top:2px solid var(--navy);font-weight:700;font-size:18px}
-:root[data-theme=dark] .svc div{border-color:var(--cyan)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc div{border-color:var(--cyan)}}
-.trio{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:clamp(320px,44vw,520px)}
-.trio .photo:first-child{grid-row:1/3}
+/* ready to wear + work attire */
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:20px;height:clamp(420px,48vw,600px)}
+.mosaic .pic:first-child{grid-row:1/3}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.svc .glass{padding:20px 22px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:17px}
+.svc em{font-style:normal;font-size:13px;color:var(--cyan);font-weight:800}
+.wa{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.wa .txt{padding:clamp(28px,4vw,52px)}
+.wa .pic{border-radius:0;min-height:320px}
 
 /* equipment */
-.eq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.eq div{background:var(--card);padding:26px 20px}
-.eq b{display:block;font-size:clamp(34px,4vw,48px);font-weight:800;line-height:1;color:var(--ink);letter-spacing:-.02em}
-.eq span{display:block;margin-top:10px;color:var(--muted);font-weight:600}
-.cut{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
-.cut div{border-radius:14px;padding:26px;border:1px solid var(--line);background:var(--card)}
-.cut .main{background:var(--navy);color:#fff;border:0;display:flex;align-items:center;font-size:22px;font-weight:800}
-.cut b{display:block;font-size:40px;font-weight:800;line-height:1}
-.cut span{display:block;margin-top:8px;color:var(--muted);font-weight:600}
-.audit{display:flex;gap:20px;align-items:center;margin-top:20px;padding:26px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.eq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.eq .glass{padding:26px 22px}
+.eq .num{font-size:clamp(40px,4.4vw,58px)}
+.eq span{display:block;margin-top:12px;color:var(--muted);font-weight:600}
+.meter{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:18px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--grad);border-radius:2px;width:var(--w)}
+.cut{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.cut .glass{padding:26px}
+.cut .hl{background:linear-gradient(135deg,rgba(3,184,236,.28),rgba(59,91,255,.22));display:flex;align-items:center;gap:18px}
+.cut .hl h3{font-size:22px}
+.cut .num{font-size:52px}
+.cut span{display:block;margin-top:10px;color:var(--muted);font-weight:600}
+.audit{margin-top:16px;padding:26px;display:flex;gap:20px;align-items:center}
 .audit .ico{margin:0;flex:none}
 .audit p{margin:4px 0 0;color:var(--muted)}
 
 /* references */
-.refs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
-.map{background:var(--navy);border-radius:14px;padding:clamp(16px,3vw,32px)}
-.logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
-.logos li{background:#fff;border:1px solid var(--line);border-radius:12px;aspect-ratio:242/116;display:grid;place-items:center;padding:10px;transition:transform .2s,box-shadow .2s}
-.logos li:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(9,17,84,.1)}
-.logos img{max-height:100%;width:auto;object-fit:contain}
+.refs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch}
+.map{padding:clamp(18px,3vw,34px);display:grid;place-items:center}
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.logos li{display:grid;place-items:center;padding:22px;min-height:96px;border-radius:16px}
+.logos img{max-height:44px;width:auto;max-width:80%;object-fit:contain;filter:brightness(0) invert(1);opacity:.78;transition:opacity .3s,transform .3s}
+.logos li:hover img{opacity:1;transform:scale(1.05)}
 
 /* contact */
-.contact{background:var(--navy);color:#fff}
-.contact .lead{color:#c3cbee}
-.contact .kicker{color:var(--cyan)}
-.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
-.cinfo{display:grid;gap:2px;background:rgba(255,255,255,.14);border-radius:14px;overflow:hidden}
-.cinfo div{background:#0b166b;padding:20px 24px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
-.cinfo dt{color:#9fb0e8;font-weight:600;font-size:14px;padding-top:2px}
-.cinfo dd{margin:0;font-weight:600}
-.cinfo a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(3,184,236,.6)}
+.cta{padding:clamp(32px,5vw,64px);overflow:hidden}
+.cta::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(3,184,236,.35),transparent 65%);pointer-events:none}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);position:relative;z-index:1}
+.cinfo{display:grid;gap:12px;align-content:start}
+.cinfo>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--edge)}
+.cinfo .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(3,184,236,.14);color:var(--cyan)}
+.cinfo dl{margin:0}
+.cinfo dt{font-size:13px;color:var(--dim);font-weight:700}
+.cinfo dd{margin:2px 0 0;font-weight:600}
+.cinfo a{text-decoration:none;border-bottom:1px solid rgba(3,184,236,.5);transition:color .2s}
 .cinfo a:hover{color:var(--cyan)}
 .nw{white-space:nowrap}
-.mgr{display:block;color:#9fb0e8;font-size:14px;font-weight:600}
-footer{background:#050a2f;color:#9fb0e8;font-size:14px;padding:24px max(5vw,20px)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.mgr{color:var(--muted);font-weight:500;font-size:14px}
+footer{padding:36px max(5vw,20px);border-top:1px solid var(--edge);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
 
-/* motion */
-.rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease-out,transform .5s ease-out}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+/* reduced motion */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.row{flex-wrap:wrap;justify-content:center;row-gap:24px;padding:0 20px}.track{mask-image:none;-webkit-mask-image:none}#row2{display:none}}
 
 /* responsive */
-@media(max-width:1100px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){.logos{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:1000px){.eq{grid-template-columns:repeat(3,minmax(0,1fr))}.g4,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){
- .menu{display:grid;place-items:center}
- nav{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none;margin:0}
+@media(max-width:1080px){.strimg{grid-row:auto}.eq{grid-template-columns:repeat(3,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.f1{left:-12px}.f2{right:-12px}}
+@media(max-width:920px){
+ .menu{display:grid}
+ nav{position:absolute;top:calc(100% + 8px);left:0;right:0;border-radius:20px;background:rgba(8,14,58,.94);border:1px solid var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;margin:0;padding:10px}
  nav.open{display:block}
- nav ul{flex-direction:column;padding:8px max(5vw,20px) 16px}
- .bar .tel{display:none}
- .g2,.field,.refs,.cg{grid-template-columns:minmax(0,1fr)}
- .cut{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cut .main{grid-column:1/-1}
+ nav ul{flex-direction:column}
+ nav a{padding:14px 16px;border-radius:12px}
+ .bar>.btn{display:none}
+ .bar{background:rgba(8,14,58,.55);border-color:var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ .hg,.g2,.field,.refs,.cg{grid-template-columns:minmax(0,1fr)}
+ .hv{max-width:520px;width:100%;margin:0 auto}
+ .wa{grid-template-columns:minmax(0,1fr)}
+ .cut{grid-template-columns:repeat(2,minmax(0,1fr))}.cut .hl{grid-column:1/-1}
 }
-@media(max-width:600px){
- .g3,.cap,.g4,.svc{grid-template-columns:minmax(0,1fr)}
- .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:640px){
+ .hero{padding-top:120px}
+ .f1{left:-6px;top:8%}.f2{right:-6px}.f3{left:6%}
+ .float{padding:10px 14px}.float b{font-size:20px}.float .ic{display:none}
+ .markets,.prods,.cap,.bento,.svc{grid-template-columns:minmax(0,1fr)}
+ .intro,.str,.strimg{grid-column:auto;grid-row:auto}
+ .prod{aspect-ratio:4/3}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.line{display:none}
  .eq{grid-template-columns:repeat(2,minmax(0,1fr))}
- .prod .photo{aspect-ratio:4/3}
- .trio{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}.trio .photo{aspect-ratio:3/2}.trio .photo:first-child{grid-row:auto}
- .cinfo div{grid-template-columns:minmax(0,1fr);gap:4px}
- .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mosaic{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto}.mosaic .pic{aspect-ratio:3/2}.mosaic .pic:first-child{grid-row:auto}
+ .cut{grid-template-columns:minmax(0,1fr)}
+ .audit{flex-direction:column;align-items:flex-start}
+ .row{gap:48px;padding-right:48px}.row img{height:26px}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<div class="amb" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<header id="hdr">
  <div class="bar">
   <a class="logo" href="#top" aria-label="Two One Clothing — home"><img src="assets/logo.png" alt="Two One Clothing" width="228" height="82"></a>
-  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav id="nav" aria-label="Main">
    <ul>
     <li><a href="#about">About us</a></li>
@@ -198,171 +266,176 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <li><a href="#contact">Contact</a></li>
    </ul>
   </nav>
-  <a class="tel" href="tel:+212522673777"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(+212) 522 673 777</a>
+  <a class="btn b1" href="tel:+212522673777"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(+212) 522 673 777</a>
  </div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
- <img src="assets/hero.webp" alt="Two One tailored jacket and trousers on a mannequin" width="1600" height="909" fetchpriority="high">
- <div class="in">
-  <h1>Two One Clothing</h1>
-  <p class="tag">Fleuron de l’industrie du textile en Afrique — the flagship of the textile industry in Africa. Men’s coats, jackets and pants, made in Casablanca since 2000.</p>
-  <div class="btns">
-   <a class="btn b1" href="#contact">Contact us</a>
-   <a class="btn b2" href="#products">Products &amp; equipment</a>
+ <div class="hg">
+  <div>
+   <div class="chip hi"><i></i>Casablanca, Morocco · Since 2000</div>
+   <h1 id="h1">The flagship of the textile industry in Africa</h1>
+   <p class="lead hi"><b style="color:#fff">Fleuron de l’industrie du textile en Afrique.</b> Two One Clothing manufactures men’s coats, jackets and pants for the medium and high-end segment.</p>
+   <div class="btns hi">
+    <a class="btn b1" href="#contact">Contact us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn b2" href="#products">Products &amp; equipment</a>
+   </div>
   </div>
-  <div class="facts">
-   <div><b>2000</b><span>Founded</span></div>
-   <div><b>100%</b><span>For men</span></div>
-   <div><b>2,000</b><span>Jackets per day</span></div>
-   <div><b>2,000</b><span>Pants per day</span></div>
+  <div class="hv">
+   <div class="frame glass hi"><div class="ph"><img class="par" src="assets/suits.webp" alt="Two One blue check suit with matching trousers" width="900" height="599" fetchpriority="high"></div><span class="ring"></span></div>
+   <div class="float glass f1"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></div><div><b><span class="cnt" data-to="2000">2,000</span></b><span>Jackets per day</span></div></div>
+   <div class="float glass f2"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><div><b>100%</b><span>For men</span></div></div>
+   <div class="float glass f3"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16V9M12 16v-4M17 16v-7"/></svg></div><div><b><span class="cnt" data-to="2000">2,000</span></b><span>Pants per day</span></div></div>
   </div>
  </div>
+ <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="mq" aria-label="Our references">
+ <p>Trusted by leading European brands and retailers</p>
+ <div class="track"><ul class="row" id="row1"></ul><ul class="row" id="row2" aria-hidden="true"></ul></div>
 </section>
 
 <section class="band" id="about">
  <div class="wrap g2">
-  <div class="rv">
-   <div class="kicker">Our history</div>
-   <h2>Founded in 2000 by two former executives of MANIC</h2>
-   <p class="lead" style="margin-top:20px">Founded in 2000, Two One Clothing was the fruit of the tireless work done by two former executives of MANIC, leader of the African textile industry, who both excelled at building its reputation, one of which is a textile engineer and the other has a graduate degree in management.</p>
-   <p>Two One Clothing is specialized in the manufacturing of men’s coats, jackets and pants. It holds a spot in the medium and high-end segment.</p>
-   <p>Our experience, comprehension and anticipation of the customer’s needs have enabled us to distinguish ourselves in two distinct markets:</p>
+  <div>
+   <div class="chip rv"><i></i>Our history</div>
+   <h2 class="rv">Founded in 2000 by two former executives of <span class="gt">MANIC</span></h2>
+   <p class="lead rv" style="margin-top:22px">Founded in 2000, Two One Clothing was the fruit of the tireless work done by two former executives of MANIC, leader of the African textile industry, who both excelled at building its reputation, one of which is a textile engineer and the other has a graduate degree in management.</p>
+   <p class="rv" style="color:var(--muted)">Two One Clothing is specialized in the manufacturing of men’s coats, jackets and pants. It holds a spot in the medium and high-end segment. Our experience, comprehension and anticipation of the customer’s needs have enabled us to distinguish ourselves in two distinct markets:</p>
    <div class="markets">
-    <div>Ready-to-wear apparel (fashion) for major brands and retailers.</div>
-    <div>Work wear and uniforms for leaders in the European and administrative markets.</div>
+    <div class="glass spot rv"><small>Market 1</small>Ready-to-wear apparel (fashion) for major brands and retailers.</div>
+    <div class="glass spot rv"><small>Market 2</small>Work wear and uniforms for leaders in the European and administrative markets.</div>
    </div>
   </div>
-  <div class="photo rv" style="aspect-ratio:4/5"><img src="assets/floor.webp" alt="Two One production floor with rows of blue jackets" loading="lazy" width="1024" height="681"></div>
+  <div class="pic tall rv"><img class="par" src="assets/floor.webp" alt="Two One production floor with rows of blue jackets" loading="lazy" width="1024" height="681" style="height:112%">
+   <div class="badge glass"><b>Medium &amp; high-end segment</b><span>Men’s coats, jackets &amp; pants</span></div>
+  </div>
  </div>
 </section>
 
-<section class="band alt" id="products">
+<section class="band" id="products">
  <div class="wrap">
-  <div class="field head rv">
+  <div class="field">
    <div>
-    <div class="kicker">Our field</div>
-    <div class="big">100%</div>
-    <h3 style="margin-top:8px">for men</h3>
+    <div class="chip rv"><i></i>Our field</div>
+    <div class="big gt rv"><span class="cnt" data-to="100">100</span>%</div>
+    <h3 class="rv" style="font-size:24px;margin-top:10px">for men</h3>
    </div>
    <div>
-    <h2>Structured and unstructured jacket products</h2>
-    <p class="lead" style="margin-top:16px">A variety of products in the medium and high-end segment.</p>
+    <h2 class="rv">Structured and unstructured jacket products</h2>
+    <p class="lead rv" style="margin-top:16px">Variety of products: jackets, suits and coats.</p>
    </div>
   </div>
-  <div class="g3 prod">
-   <figure class="rv"><div class="photo"><img src="assets/jackets.webp" alt="Light and grey tailored jackets on mannequins" loading="lazy" width="900" height="608"></div><figcaption>Jackets</figcaption></figure>
-   <figure class="rv"><div class="photo"><img src="assets/suits.webp" alt="Blue check suit with matching trousers" loading="lazy" width="900" height="599"></div><figcaption>Suits</figcaption></figure>
-   <figure class="rv"><div class="photo"><img src="assets/coats.webp" alt="Camel double-breasted coat" loading="lazy" width="900" height="599"></div><figcaption>Coats</figcaption></figure>
+  <div class="prods">
+   <a class="prod rv" href="#rtw"><img src="assets/jackets.webp" alt="Light and grey tailored jackets on mannequins" loading="lazy" width="900" height="608"><span class="lbl glass">Jackets <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+   <a class="prod rv" href="#rtw"><img src="assets/tuxedo.webp" alt="Black tuxedo jacket with satin lapels" loading="lazy" width="1000" height="667"><span class="lbl glass">Suits <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+   <a class="prod rv" href="#rtw"><img src="assets/coats.webp" alt="Camel double-breasted coat" loading="lazy" width="900" height="599"><span class="lbl glass">Coats <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <div class="head rv">
-   <div class="kicker">Production procedure</div>
-   <h2>From CMT to full production</h2>
+  <div class="head c">
+   <div class="chip rv"><i></i>Production procedure</div>
+   <h2 class="rv">From CMT to <span class="gt">full production</span></h2>
   </div>
-  <div class="steps rv">
-   <div><small>Step 1</small>CMT</div>
-   <div><small>Step 2</small>FOB</div>
-   <div><small>Step 3</small>Picking</div>
-   <div><small>Step 4</small>Production</div>
+  <div class="steps" id="steps">
+   <div class="line" aria-hidden="true"><i id="lineFill"></i></div>
+   <div class="step rv"><div class="dot">01</div><h3>CMT</h3></div>
+   <div class="step rv"><div class="dot">02</div><h3>FOB</h3></div>
+   <div class="step rv"><div class="dot">03</div><h3>Picking</h3></div>
+   <div class="step rv"><div class="dot">04</div><h3>Production</h3></div>
   </div>
-  <div class="cap rv">
-   <div><b>2,000</b><p class="u">jackets per day</p><span>3 production lines</span></div>
-   <div><b>2,000</b><p class="u">pants per day</p><span>2 production lines</span></div>
-  </div>
- </div>
-</section>
-
-<section class="band alt">
- <div class="wrap">
-  <div class="head rv">
-   <div class="kicker">Our principles</div>
-   <h2>Ethics that earned the trust of European groups</h2>
-   <p class="lead" style="margin-top:16px">Thanks to our ethics, we have been able to gain the trust of a large portion of European groups, thus becoming a leader in our market segment.</p>
-  </div>
-  <div class="g4">
-   <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><h3>Product quality and conformity to regulations</h3></div>
-   <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h3>High qualifications and continuous training of our employees</h3></div>
-   <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></div><h3>Customer loyalty and contentment</h3></div>
-   <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Respect of social, environmental and safety regulations</h3></div>
+  <div class="cap">
+   <div class="glass spot rv"><div class="num gt"><span class="cnt" data-to="2000">2,000</span></div><h3>jackets per day</h3><p>3 production lines</p><div class="lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
+   <div class="glass spot rv"><div class="num gt"><span class="cnt" data-to="2000">2,000</span></div><h3>pants per day</h3><p>2 production lines</p><div class="lines" aria-hidden="true"><i></i><i></i><i class="off"></i></div></div>
   </div>
  </div>
 </section>
 
 <section class="band">
- <div class="wrap g2">
-  <div class="photo rv" style="aspect-ratio:3/2"><img src="assets/cutting.webp" alt="Automated fabric cutting machine" loading="lazy" width="1000" height="667"></div>
-  <div class="rv">
-   <div class="kicker">Our strengths</div>
-   <h2>Built to deliver on time and to specification</h2>
-   <ul class="list" style="margin-top:24px">
-    <li>Flexible manufacturing lines</li>
-    <li>Fast completion of samples and collections</li>
-    <li>Compliance of technical files</li>
-    <li>Our teams’ expertise</li>
-    <li>Execution and expectancy of customer requirements and expectations</li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<section class="band alt">
  <div class="wrap">
-  <div class="head rv">
-   <div class="kicker">Ready-to-wear</div>
-   <h2>Structured and unstructured jackets and coats</h2>
-  </div>
-  <div class="trio rv">
-   <div class="photo"><img src="assets/tuxedo.webp" alt="Black tuxedo jacket with satin lapels" loading="lazy" width="1000" height="667"></div>
-   <div class="photo"><img src="assets/beige-white.webp" alt="Beige and white unstructured jackets" loading="lazy" width="378" height="378"></div>
-   <div class="photo"><img src="assets/suits.webp" alt="Blue suit jacket and check trousers" loading="lazy" width="900" height="599"></div>
-  </div>
-  <div class="svc rv">
-   <div>Style</div><div>Pattern making</div><div>Production site</div><div>Logistics</div>
+  <div class="bento">
+   <div class="glass intro rv">
+    <div class="chip" style="align-self:flex-start"><i></i>Our principles</div>
+    <h2>Ethics that earned the trust of <span class="gt">European groups</span></h2>
+    <p>Thanks to our ethics, we have been able to gain the trust of a large portion of European groups, thus becoming a leader in our market segment.</p>
+   </div>
+   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><h3>Product quality and conformity to regulations</h3></div>
+   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h3>High qualifications and continuous training of our employees</h3></div>
+   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></div><h3>Customer loyalty and contentment</h3></div>
+   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Respect of social, environmental and safety regulations</h3></div>
+   <div class="pic strimg rv"><img class="par" src="assets/cutting.webp" alt="Automated fabric cutting machine" loading="lazy" width="1000" height="667" style="height:115%"></div>
+   <div class="glass spot str rv">
+    <div class="chip"><i></i>Our strengths</div>
+    <h2 style="font-size:clamp(28px,3.2vw,38px)">Built to deliver on time and to specification</h2>
+    <ul class="ticks">
+     <li>Flexible manufacturing lines</li>
+     <li>Fast completion of samples and collections</li>
+     <li>Compliance of technical files</li>
+     <li>Our teams’ expertise</li>
+     <li>Execution and expectancy of customer requirements and expectations</li>
+    </ul>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="band">
- <div class="wrap g2">
-  <div class="rv">
-   <div class="kicker">Work attire</div>
-   <h2>Uniforms made to your technical file</h2>
-   <ul class="list" style="margin-top:24px">
-    <li>Strict compliance with technical files</li>
-    <li>Respect of the measurement chart according to the requested conformations</li>
-    <li>Tailored manufacturing</li>
-    <li>Personalization</li>
-   </ul>
-  </div>
-  <div class="photo rv" style="aspect-ratio:3/2"><img src="assets/sewing.webp" alt="Operator assembling a garment at a sewing station" loading="lazy" width="1000" height="667"></div>
- </div>
-</section>
-
-<section class="band alt" id="equipment">
+<section class="band" id="rtw">
  <div class="wrap">
-  <div class="head rv">
-   <div class="kicker">Our equipment</div>
-   <h2>Machines</h2>
+  <div class="head">
+   <div class="chip rv"><i></i>Ready-to-wear</div>
+   <h2 class="rv">Structured and unstructured <span class="gt">jackets and coats</span></h2>
   </div>
-  <div class="eq rv">
-   <div><b>550</b><span>Stitcher machines</span></div>
-   <div><b>220</b><span>Specialized machines</span></div>
-   <div><b>98</b><span>Ironing boards</span></div>
-   <div><b>87</b><span>Ironing presses</span></div>
-   <div><b>45</b><span>Overlockers</span></div>
+  <div class="mosaic">
+   <div class="pic rv"><img class="par" src="assets/jackets.webp" alt="Light and grey tailored jackets on mannequins" loading="lazy" width="900" height="608" style="height:112%"></div>
+   <div class="pic rv"><img src="assets/beige-white.webp" alt="Beige and white unstructured jackets" loading="lazy" width="378" height="378"></div>
+   <div class="pic rv"><img src="assets/hero.webp" alt="Blue suit jacket and check trousers" loading="lazy" width="1600" height="909"></div>
   </div>
-  <div class="cut rv">
-   <div class="main">Automated cutting system</div>
-   <div><b>3</b><span>Automatic cuts</span></div>
-   <div><b>4</b><span>Automated quilting trolleys</span></div>
+  <div class="svc">
+   <div class="glass spot rv"><em>01</em>Style</div>
+   <div class="glass spot rv"><em>02</em>Pattern making</div>
+   <div class="glass spot rv"><em>03</em>Production site</div>
+   <div class="glass spot rv"><em>04</em>Logistics</div>
   </div>
-  <div class="audit rv">
+  <div class="glass wa rv">
+   <div class="txt">
+    <div class="chip"><i></i>Work attire</div>
+    <h2 style="font-size:clamp(28px,3.2vw,40px)">Uniforms made to your technical file</h2>
+    <ul class="ticks">
+     <li>Strict compliance with technical files</li>
+     <li>Respect of the measurement chart according to the requested conformations</li>
+     <li>Tailored manufacturing</li>
+     <li>Personalization</li>
+    </ul>
+   </div>
+   <div class="pic"><img src="assets/sewing.webp" alt="Operator assembling a garment at a sewing station" loading="lazy" width="1000" height="667"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="equipment">
+ <div class="wrap">
+  <div class="head">
+   <div class="chip rv"><i></i>Our equipment</div>
+   <h2 class="rv">A fully equipped <span class="gt">production site</span></h2>
+  </div>
+  <div class="eq">
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="550">550</span></div><span>Stitcher machines</span><div class="meter"><i style="--w:100%"></i></div></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="220">220</span></div><span>Specialized machines</span><div class="meter"><i style="--w:40%"></i></div></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="98">98</span></div><span>Ironing boards</span><div class="meter"><i style="--w:18%"></i></div></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="87">87</span></div><span>Ironing presses</span><div class="meter"><i style="--w:16%"></i></div></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="45">45</span></div><span>Overlockers</span><div class="meter"><i style="--w:8%"></i></div></div>
+  </div>
+  <div class="cut">
+   <div class="glass hl rv"><div class="ico" style="margin:0;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><h3>Automated cutting system</h3></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="3">3</span></div><span>Automatic cuts</span></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="4">4</span></div><span>Automated quilting trolleys</span></div>
+  </div>
+  <div class="glass audit rv">
    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v4H9z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
    <div><h3>Audit</h3><p>We are periodically examined by global offices that are recognized worldwide in our field.</p></div>
   </div>
@@ -371,53 +444,104 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <section class="band" id="references">
  <div class="wrap">
-  <div class="head rv">
-   <div class="kicker">Our references</div>
-   <h2>Trusted by European brands and retailers</h2>
+  <div class="head">
+   <div class="chip rv"><i></i>Our references</div>
+   <h2 class="rv">Trusted by <span class="gt">European</span> brands and retailers</h2>
   </div>
   <div class="refs">
-   <img class="rv map" src="assets/europe.webp" alt="Map of Europe highlighting the countries Two One supplies" loading="lazy" width="810" height="577">
-   <ul class="logos rv" id="logos"></ul>
+   <div class="glass map rv"><img src="assets/europe.webp" alt="Map of Europe highlighting the UK, Belgium, Germany, France, Spain and Italy" loading="lazy" width="810" height="577"></div>
+   <ul class="logos" id="logos"></ul>
   </div>
  </div>
 </section>
 
-<section class="band contact" id="contact">
- <div class="wrap cg">
-  <div class="rv">
-   <div class="kicker">Contact us</div>
-   <h2>Visit us in Casablanca</h2>
-   <p class="lead" style="margin-top:20px">Two One Clothing is located in Casablanca, in Morocco’s largest industrial zone, near the port, airport and highways.</p>
-   <p class="lead">The city is a 2-hour flight from the main European capitals, and is equipped with high-quality infrastructure: roads, highways, hotels, restaurants…</p>
-   <div class="btns" style="margin-top:28px">
-    <a class="btn b1" href="mailto:morad.twone@gmail.com">Email us</a>
-    <a class="btn b2" href="https://www.google.com/maps/search/?api=1&amp;query=33.559487,-7.603" target="_blank" rel="noopener">Open in Google Maps</a>
+<section class="band" id="contact">
+ <div class="wrap">
+  <div class="glass cta rv">
+   <div class="cg">
+    <div>
+     <div class="chip"><i></i>Contact us</div>
+     <h2>Let’s talk about <span class="gt">your next collection</span></h2>
+     <p class="lead" style="margin-top:20px">Two One Clothing is located in Casablanca, in Morocco’s largest industrial zone, near the port, airport and highways.</p>
+     <p style="color:var(--muted)">The city is a 2-hour flight from the main European capitals, and is equipped with high-quality infrastructure: roads, highways, hotels, restaurants…</p>
+     <div class="btns" style="margin-top:28px">
+      <a class="btn b1" href="mailto:morad.twone@gmail.com">Email us</a>
+      <a class="btn b2" href="https://www.google.com/maps/search/?api=1&amp;query=33.559487,-7.603" target="_blank" rel="noopener">Open in Google Maps</a>
+     </div>
+    </div>
+    <div class="cinfo">
+     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><dl><dt>Email</dt><dd><span class="mgr">Mourad Achouak, Manager</span><br><a href="mailto:morad.twone@gmail.com">morad.twone@gmail.com</a></dd></dl></div>
+     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><dl><dt>Phone</dt><dd><a class="nw" href="tel:+212522673777">212 (0) 522 67 37 77</a><br><span class="nw">212 (0) 522 67 43 68 / 69</span><br><a class="nw" href="tel:+212522674369">212 (0) 522 67 43 69</a></dd></dl></div>
+     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><dl><dt>Mobile</dt><dd><a class="nw" href="tel:+212661312192">212 (0) 661 31 21 92</a></dd></dl></div>
+     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><dl><dt>Address</dt><dd>Lotissement SNCI N 51, Q.I. Est, Aïn Sebaâ<br>20590 Casablanca, Maroc</dd></dl></div>
+    </div>
    </div>
   </div>
-  <dl class="cinfo rv">
-   <div><dt>Email</dt><dd><span class="mgr">Mourad Achouak — Manager</span><a href="mailto:morad.twone@gmail.com">morad.twone@gmail.com</a></dd></div>
-   <div><dt>Phone</dt><dd><a class="nw" href="tel:+212522673777">212 (0) 522 67 37 77</a><br><span class="nw">212 (0) 522 67 43 68 / 69</span><br><a class="nw" href="tel:+212522674369">212 (0) 522 67 43 69</a></dd></div>
-   <div><dt>Mobile</dt><dd><a class="nw" href="tel:+212661312192">212 (0) 661 31 21 92</a></dd></div>
-   <div><dt>Address</dt><dd>Lotissement SNCI N 51, Q.I. Est, Aïn Sebaâ<br>20590 Casablanca, Maroc</dd></div>
-  </dl>
  </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2025 Two One Clothing. All rights reserved.</span><span>Casablanca, Morocco</span></div></footer>
+<footer><div class="wrap"><img src="assets/logo.png" alt="Two One Clothing" width="228" height="82" loading="lazy"><span>© 2025 Two One Clothing. All rights reserved.</span><span>Casablanca, Morocco</span></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 {
 const refs=[["devred","Devred 1902"],["henry-cottons","Henry Cotton's"],["el-corte-ingles","El Corte Inglés"],["ted-baker","Ted Baker London"],["armor-lux","Armor-lux"],["ikks","IKKS"],["burton","Burton Menswear London"],["jules","Jules"],["inditex","Inditex"],["digel","Digel"]];
-document.getElementById('logos').innerHTML=refs.map(([f,n])=>`<li><img src="assets/ref-${f}.png" alt="${n}" loading="lazy" width="242" height="116"></li>`).join('');
+const row=dup=>refs.map(([f,n])=>`<li><img src="assets/ref-${f}.png" alt="${dup?'':n}"></li>`).join('');
+document.getElementById('row1').innerHTML=row(false);
+document.getElementById('row2').innerHTML=row(true);
+document.getElementById('logos').innerHTML=refs.map(([f,n])=>`<li class="glass spot rv"><img src="assets/ref-${f}.png" alt="${n}" loading="lazy"${f==='henry-cottons'?' style="max-height:64px"':''}></li>`).join('');
 
-const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+// header + menu
+const hdr=document.getElementById('hdr'),menu=document.getElementById('menu'),nav=document.getElementById('nav');
+const onScroll=()=>hdr.classList.toggle('s',scrollY>24);onScroll();addEventListener('scroll',onScroll,{passive:true});
+const closeNav=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')};
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')});
-nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))closeNav()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeNav();menu.focus()}});
 
-const els=document.querySelectorAll('.rv');
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'))}
-else{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
+// active nav link
+const links=[...nav.querySelectorAll('a')];
+const secIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['about','products','references','contact'].forEach(id=>secIO.observe(document.getElementById(id)));
+
+// spotlight follows the pointer on glass cards
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ // headline word reveal
+ const h1=document.getElementById('h1');
+ h1.setAttribute('aria-label',h1.textContent);
+ h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
+ const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+ tl.from('#h1 .w>span',{yPercent:110,duration:1.1,stagger:.06})
+   .from('.hero .hi',{opacity:0,y:24,duration:.9,stagger:.1},'-=.8')
+   .from('.float',{opacity:0,y:30,scale:.9,duration:.9,stagger:.12,ease:'back.out(1.6)'},'-=.6');
+ gsap.to('.f1',{y:-14,duration:3.2,repeat:-1,yoyo:true,ease:'sine.inOut',delay:1.6});
+ gsap.to('.f2',{y:12,duration:3.8,repeat:-1,yoyo:true,ease:'sine.inOut',delay:1.6});
+ gsap.to('.f3',{y:-10,duration:3.5,repeat:-1,yoyo:true,ease:'sine.inOut',delay:1.6});
+
+ // scroll reveals, batched
+ gsap.set('.rv',{opacity:0,y:36});
+ ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',clearProps:'transform'})});
+
+ // parallax on photos
+ gsap.utils.toArray('.par').forEach(img=>gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:.6}}));
+
+ // production line draws in; capacity bars and machine meters grow
+ gsap.fromTo('#lineFill',{'--p':0},{'--p':1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 80%',end:'bottom 55%',scrub:.5}});
+ gsap.from('.lines i',{scaleX:0,transformOrigin:'left',duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.cap',start:'top 85%'}});
+ gsap.from('.meter i',{width:0,duration:1.4,ease:'power3.out',stagger:.08,scrollTrigger:{trigger:'.eq',start:'top 85%'}});
+
+ // counters
+ document.querySelectorAll('.cnt').forEach(el=>{const to=+el.dataset.to,o={v:0};
+  ScrollTrigger.create({trigger:el,start:'top 95%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:to>50?2:1.2,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v)})})});
+}
 }
 </script>
 </body>
