@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two One Clothing</title>
-<meta name="claude:search" content="Company website for Two One Clothing, a menswear manufacturer in Casablanca, Morocco that makes jackets, suits, coats and pants for European brands. Visitors read the history, production capacity, equipment, principles and references, and find contact details. Dark premium design with animated gradients, frosted-glass panels, counters and a scrolling client-logo strip.">
+<meta name="claude:search" content="Company website for Two One Clothing, a menswear manufacturer in Casablanca, Morocco that makes jackets, suits, coats and pants for European brands. Visitors read the history, production capacity, equipment, principles and references, and find contact details. Shown in English or French by browser preference, with an EN/FR switch. Dark premium design with animated gradients, frosted-glass panels, counters and a scrolling client-logo strip.">
 <meta name="description" content="Two One Clothing — manufacturer of men's coats, jackets and pants in Casablanca, Morocco, since 2000. Ready-to-wear and work wear for European brands.">
 <meta name="theme-color" content="#050a2f">
 <link rel="icon" href="assets/logo.png">
@@ -74,7 +74,11 @@ nav a:hover,nav a.on{color:#fff;background:rgba(255,255,255,.08)}
 .b2{background:var(--glass);border:1px solid var(--edge2);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .b2:hover{background:var(--glass2)}
 .bar .btn{min-height:44px;padding:10px 18px}
-.menu{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:#fff;cursor:pointer;place-items:center}
+.lang{display:flex;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--edge)}
+.lang button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:none;color:#c9d1f5;font:700 13px/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed=true]{background:#fff;color:#050a2f}
+.lang button:hover:not([aria-pressed=true]){color:#fff}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:#fff;cursor:pointer;place-items:center}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:140px max(5vw,20px) 90px}
@@ -135,8 +139,9 @@ nav a:hover,nav a.on{color:#fff;background:rgba(255,255,255,.08)}
 .prod .lbl svg{transition:transform .3s}.prod:hover .lbl svg{transform:translateX(4px)}
 
 /* production */
-.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.line{position:absolute;top:31px;left:12.5%;right:12.5%;height:2px;background:var(--edge)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:900px;margin:0 auto}
+.capt{max-width:none;text-align:center;color:var(--muted);font-weight:700;margin:56px 0 -28px}
+.line{position:absolute;top:31px;left:16.6%;right:16.6%;height:2px;background:var(--edge)}
 .line i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(var(--p,1))}
 .step{text-align:center;position:relative}
 .dot{width:62px;height:62px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(160deg,#16236f,#0a1350);border:1px solid var(--edge2);box-shadow:0 0 0 6px rgba(3,184,236,.06),0 10px 30px -10px rgba(3,184,236,.5)}
@@ -228,6 +233,7 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
  nav ul{flex-direction:column}
  nav a{padding:14px 16px;border-radius:12px}
  .bar>.btn{display:none}
+ .lang{margin-left:auto}
  .bar{background:rgba(8,14,58,.55);border-color:var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
  .hg,.g2,.field,.refs,.cg{grid-template-columns:minmax(0,1fr)}
  .hv{max-width:520px;width:100%;margin:0 auto}
@@ -241,7 +247,7 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
  .markets,.prods,.cap,.bento,.svc{grid-template-columns:minmax(0,1fr)}
  .intro,.str,.strimg{grid-column:auto;grid-row:auto}
  .prod{aspect-ratio:4/3}
- .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.line{display:none}
+ .steps{gap:10px}.dot{width:52px;height:52px}.step h3{font-size:16px}.line{top:26px}
  .eq{grid-template-columns:repeat(2,minmax(0,1fr))}
  .mosaic{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto}.mosaic .pic{aspect-ratio:3/2}.mosaic .pic:first-child{grid-row:auto}
  .cut{grid-template-columns:minmax(0,1fr)}
@@ -257,16 +263,17 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
 <header id="hdr">
  <div class="bar">
   <a class="logo" href="#top" aria-label="Two One Clothing — home"><img src="assets/logo.png" alt="Two One Clothing" width="228" height="82"></a>
-  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav id="nav" aria-label="Main">
    <ul>
-    <li><a href="#about">About us</a></li>
-    <li><a href="#products">Products &amp; equipment</a></li>
-    <li><a href="#references">Our references</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about" data-i="n1">About us</a></li>
+    <li><a href="#products" data-i="n2">Products &amp; equipment</a></li>
+    <li><a href="#references" data-i="n3">Our references</a></li>
+    <li><a href="#contact" data-i="n4">Contact</a></li>
    </ul>
   </nav>
+  <div class="lang" role="group" aria-label="Language / Langue"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></div>
   <a class="btn b1" href="tel:+212522673777"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(+212) 522 673 777</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  </div>
 </header>
 
@@ -274,43 +281,43 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
 <section class="hero" id="top">
  <div class="hg">
   <div>
-   <div class="chip hi"><i></i>Casablanca, Morocco · Since 2000</div>
+   <div class="chip hi"><i></i><span data-i="h0">Casablanca, Morocco · Since 2000</span></div>
    <h1 id="h1">The flagship of the textile industry in Africa</h1>
-   <p class="lead hi"><b style="color:#fff">Fleuron de l’industrie du textile en Afrique.</b> Two One Clothing manufactures men’s coats, jackets and pants for the medium and high-end segment.</p>
+   <p class="lead hi" data-i="h2"><b style="color:#fff">Fleuron de l’industrie du textile en Afrique.</b> Two One Clothing manufactures men’s coats, jackets and pants for the medium and high-end segment.</p>
    <div class="btns hi">
-    <a class="btn b1" href="#contact">Contact us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="btn b2" href="#products">Products &amp; equipment</a>
+    <a class="btn b1" href="#contact"><span data-i="b1">Contact us</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn b2" href="#products" data-i="n2">Products &amp; equipment</a>
    </div>
   </div>
   <div class="hv">
    <div class="frame glass hi"><div class="ph"><img class="par" src="assets/suits.webp" alt="Two One blue check suit with matching trousers" width="900" height="599" fetchpriority="high"></div><span class="ring"></span></div>
-   <div class="float glass f1"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></div><div><b><span class="cnt" data-to="2000">2,000</span></b><span>Jackets per day</span></div></div>
-   <div class="float glass f2"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><div><b>100%</b><span>For men</span></div></div>
-   <div class="float glass f3"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16V9M12 16v-4M17 16v-7"/></svg></div><div><b><span class="cnt" data-to="2000">2,000</span></b><span>Pants per day</span></div></div>
+   <div class="float glass f1"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></div><div><b><span class="cnt" data-to="2000">2,000</span></b><span data-i="f1">Jackets per day</span></div></div>
+   <div class="float glass f2"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg></div><div><b>100%</b><span data-i="f2">For men</span></div></div>
+   <div class="float glass f3"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16V9M12 16v-4M17 16v-7"/></svg></div><div><b><span class="cnt" data-to="2000">2,000</span></b><span data-i="f3">Pants per day</span></div></div>
   </div>
  </div>
  <span class="scroll-cue" aria-hidden="true"></span>
 </section>
 
 <section class="mq" aria-label="Our references">
- <p>Trusted by leading European brands and retailers</p>
+ <p data-i="mq">Trusted by leading European brands and retailers</p>
  <div class="track"><ul class="row" id="row1"></ul><ul class="row" id="row2" aria-hidden="true"></ul></div>
 </section>
 
 <section class="band" id="about">
  <div class="wrap g2">
   <div>
-   <div class="chip rv"><i></i>Our history</div>
-   <h2 class="rv">Founded in 2000 by two former executives of <span class="gt">MANIC</span></h2>
-   <p class="lead rv" style="margin-top:22px">Founded in 2000, Two One Clothing was the fruit of the tireless work done by two former executives of MANIC, leader of the African textile industry, who both excelled at building its reputation, one of which is a textile engineer and the other has a graduate degree in management.</p>
-   <p class="rv" style="color:var(--muted)">Two One Clothing is specialized in the manufacturing of men’s coats, jackets and pants. It holds a spot in the medium and high-end segment. Our experience, comprehension and anticipation of the customer’s needs have enabled us to distinguish ourselves in two distinct markets:</p>
+   <div class="chip rv"><i></i><span data-i="a0">Our history</span></div>
+   <h2 class="rv" data-i="a1">Founded in 2000 by two former executives of <span class="gt">MANIC</span></h2>
+   <p class="lead rv" style="margin-top:22px" data-i="a2">Founded in 2000, Two One Clothing was the fruit of the tireless work done by two former executives of MANIC, leader of the African textile industry, who both excelled at building its reputation, one of which is a textile engineer and the other has a graduate degree in management.</p>
+   <p class="rv" style="color:var(--muted)" data-i="a3">Two One Clothing is specialized in the manufacturing of men’s coats, jackets and pants. It holds a spot in the medium and high-end segment. Our experience, comprehension and anticipation of the customer’s needs have enabled us to distinguish ourselves in two distinct markets:</p>
    <div class="markets">
-    <div class="glass spot rv"><small>Market 1</small>Ready-to-wear apparel (fashion) for major brands and retailers.</div>
-    <div class="glass spot rv"><small>Market 2</small>Work wear and uniforms for leaders in the European and administrative markets.</div>
+    <div class="glass spot rv"><small data-i="m1">Market 1</small><span data-i="m1t">Ready-to-wear apparel (fashion) for major brands and retailers.</span></div>
+    <div class="glass spot rv"><small data-i="m2">Market 2</small><span data-i="m2t">Work wear and uniforms for leaders in the European and administrative markets.</span></div>
    </div>
   </div>
   <div class="pic tall rv"><img class="par" src="assets/floor.webp" alt="Two One production floor with rows of blue jackets" loading="lazy" width="1024" height="681" style="height:112%">
-   <div class="badge glass"><b>Medium &amp; high-end segment</b><span>Men’s coats, jackets &amp; pants</span></div>
+   <div class="badge glass"><b data-i="bg1">Medium &amp; high-end segment</b><span data-i="bg2">Men’s coats, jackets &amp; pants</span></div>
   </div>
  </div>
 </section>
@@ -319,19 +326,19 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
  <div class="wrap">
   <div class="field">
    <div>
-    <div class="chip rv"><i></i>Our field</div>
+    <div class="chip rv"><i></i><span data-i="p0">Our field</span></div>
     <div class="big gt rv"><span class="cnt" data-to="100">100</span>%</div>
-    <h3 class="rv" style="font-size:24px;margin-top:10px">for men</h3>
+    <h3 class="rv" style="font-size:24px;margin-top:10px" data-i="p1">for men</h3>
    </div>
    <div>
-    <h2 class="rv">Structured and unstructured jacket products</h2>
-    <p class="lead rv" style="margin-top:16px">Variety of products: jackets, suits and coats.</p>
+    <h2 class="rv" data-i="p2">Structured and unstructured jacket products</h2>
+    <p class="lead rv" style="margin-top:16px" data-i="p3">Variety of products: jackets, suits and coats.</p>
    </div>
   </div>
   <div class="prods">
-   <a class="prod rv" href="#rtw"><img src="assets/jackets.webp" alt="Light and grey tailored jackets on mannequins" loading="lazy" width="900" height="608"><span class="lbl glass">Jackets <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-   <a class="prod rv" href="#rtw"><img src="assets/tuxedo.webp" alt="Black tuxedo jacket with satin lapels" loading="lazy" width="1000" height="667"><span class="lbl glass">Suits <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-   <a class="prod rv" href="#rtw"><img src="assets/coats.webp" alt="Camel double-breasted coat" loading="lazy" width="900" height="599"><span class="lbl glass">Coats <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+   <a class="prod rv" href="#rtw"><img src="assets/jackets.webp" alt="Light and grey tailored jackets on mannequins" loading="lazy" width="900" height="608"><span class="lbl glass"><span data-i="pj">Jackets</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+   <a class="prod rv" href="#rtw"><img src="assets/tuxedo.webp" alt="Black tuxedo jacket with satin lapels" loading="lazy" width="1000" height="667"><span class="lbl glass"><span data-i="ps">Suits</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+   <a class="prod rv" href="#rtw"><img src="assets/coats.webp" alt="Camel double-breasted coat" loading="lazy" width="900" height="599"><span class="lbl glass"><span data-i="pc">Coats</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
  </div>
 </section>
@@ -339,19 +346,19 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
 <section class="band">
  <div class="wrap">
   <div class="head c">
-   <div class="chip rv"><i></i>Production procedure</div>
-   <h2 class="rv">From CMT to <span class="gt">full production</span></h2>
+   <div class="chip rv"><i></i><span data-i="r0">Production procedure</span></div>
+   <h2 class="rv" data-i="r1">From CMT to <span class="gt">full production</span></h2>
   </div>
   <div class="steps" id="steps">
    <div class="line" aria-hidden="true"><i id="lineFill"></i></div>
-   <div class="step rv"><div class="dot">01</div><h3>CMT</h3></div>
-   <div class="step rv"><div class="dot">02</div><h3>FOB</h3></div>
-   <div class="step rv"><div class="dot">03</div><h3>Picking</h3></div>
-   <div class="step rv"><div class="dot">04</div><h3>Production</h3></div>
+   <div class="step rv"><div class="dot">01</div><h3 data-i="s1">CMT</h3></div>
+   <div class="step rv"><div class="dot">02</div><h3 data-i="s2">FOB</h3></div>
+   <div class="step rv"><div class="dot">03</div><h3 data-i="s3">Picking</h3></div>
   </div>
+  <p class="capt rv" data-i="r2">Production</p>
   <div class="cap">
-   <div class="glass spot rv"><div class="num gt"><span class="cnt" data-to="2000">2,000</span></div><h3>jackets per day</h3><p>3 production lines</p><div class="lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
-   <div class="glass spot rv"><div class="num gt"><span class="cnt" data-to="2000">2,000</span></div><h3>pants per day</h3><p>2 production lines</p><div class="lines" aria-hidden="true"><i></i><i></i><i class="off"></i></div></div>
+   <div class="glass spot rv"><div class="num gt"><span class="cnt" data-to="2000">2,000</span></div><h3 data-i="c1">jackets per day</h3><p data-i="c2">3 production lines</p><div class="lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
+   <div class="glass spot rv"><div class="num gt"><span class="cnt" data-to="2000">2,000</span></div><h3 data-i="c3">pants per day</h3><p data-i="c4">2 production lines</p><div class="lines" aria-hidden="true"><i></i><i></i><i class="off"></i></div></div>
   </div>
  </div>
 </section>
@@ -360,24 +367,24 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
  <div class="wrap">
   <div class="bento">
    <div class="glass intro rv">
-    <div class="chip" style="align-self:flex-start"><i></i>Our principles</div>
-    <h2>Ethics that earned the trust of <span class="gt">European groups</span></h2>
-    <p>Thanks to our ethics, we have been able to gain the trust of a large portion of European groups, thus becoming a leader in our market segment.</p>
+    <div class="chip" style="align-self:flex-start"><i></i><span data-i="v0">Our principles</span></div>
+    <h2 data-i="v1">Ethics that earned the trust of <span class="gt">European groups</span></h2>
+    <p data-i="v2">Thanks to our ethics, we have been able to gain the trust of a large portion of European groups, thus becoming a leader in our market segment.</p>
    </div>
-   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><h3>Product quality and conformity to regulations</h3></div>
-   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h3>High qualifications and continuous training of our employees</h3></div>
-   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></div><h3>Customer loyalty and contentment</h3></div>
-   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Respect of social, environmental and safety regulations</h3></div>
+   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><h3 data-i="v3">Product quality and conformity to regulations</h3></div>
+   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h3 data-i="v4">High qualifications and continuous training of our employees</h3></div>
+   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></div><h3 data-i="v5">Customer loyalty and contentment</h3></div>
+   <div class="glass spot card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i="v6">Respect of social, environmental and safety regulations</h3></div>
    <div class="pic strimg rv"><img class="par" src="assets/cutting.webp" alt="Automated fabric cutting machine" loading="lazy" width="1000" height="667" style="height:115%"></div>
    <div class="glass spot str rv">
-    <div class="chip"><i></i>Our strengths</div>
-    <h2 style="font-size:clamp(28px,3.2vw,38px)">Built to deliver on time and to specification</h2>
+    <div class="chip"><i></i><span data-i="t0">Our strengths</span></div>
+    <h2 style="font-size:clamp(28px,3.2vw,38px)" data-i="t1">Built to deliver on time and to specification</h2>
     <ul class="ticks">
-     <li>Flexible manufacturing lines</li>
-     <li>Fast completion of samples and collections</li>
-     <li>Compliance of technical files</li>
-     <li>Our teams’ expertise</li>
-     <li>Execution and expectancy of customer requirements and expectations</li>
+     <li data-i="t2">Flexible manufacturing lines</li>
+     <li data-i="t3">Fast completion of samples and collections</li>
+     <li data-i="t4">Compliance of technical files</li>
+     <li data-i="t5">Our teams’ expertise</li>
+     <li data-i="t6">Execution and expectancy of customer requirements and expectations</li>
     </ul>
    </div>
   </div>
@@ -387,8 +394,8 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
 <section class="band" id="rtw">
  <div class="wrap">
   <div class="head">
-   <div class="chip rv"><i></i>Ready-to-wear</div>
-   <h2 class="rv">Structured and unstructured <span class="gt">jackets and coats</span></h2>
+   <div class="chip rv"><i></i><span data-i="w0">Ready-to-wear</span></div>
+   <h2 class="rv" data-i="w1">Structured and unstructured <span class="gt">jackets and coats</span></h2>
   </div>
   <div class="mosaic">
    <div class="pic rv"><img class="par" src="assets/jackets.webp" alt="Light and grey tailored jackets on mannequins" loading="lazy" width="900" height="608" style="height:112%"></div>
@@ -396,20 +403,20 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
    <div class="pic rv"><img src="assets/hero.webp" alt="Blue suit jacket and check trousers" loading="lazy" width="1600" height="909"></div>
   </div>
   <div class="svc">
-   <div class="glass spot rv"><em>01</em>Style</div>
-   <div class="glass spot rv"><em>02</em>Pattern making</div>
-   <div class="glass spot rv"><em>03</em>Production site</div>
-   <div class="glass spot rv"><em>04</em>Logistics</div>
+   <div class="glass spot rv"><em>01</em><span data-i="w2">Style</span></div>
+   <div class="glass spot rv"><em>02</em><span data-i="w3">Pattern making</span></div>
+   <div class="glass spot rv"><em>03</em><span data-i="w4">Production site</span></div>
+   <div class="glass spot rv"><em>04</em><span data-i="w5">Logistics</span></div>
   </div>
   <div class="glass wa rv">
    <div class="txt">
-    <div class="chip"><i></i>Work attire</div>
-    <h2 style="font-size:clamp(28px,3.2vw,40px)">Uniforms made to your technical file</h2>
+    <div class="chip"><i></i><span data-i="u0">Work attire</span></div>
+    <h2 style="font-size:clamp(28px,3.2vw,40px)" data-i="u1">Uniforms made to your technical file</h2>
     <ul class="ticks">
-     <li>Strict compliance with technical files</li>
-     <li>Respect of the measurement chart according to the requested conformations</li>
-     <li>Tailored manufacturing</li>
-     <li>Personalization</li>
+     <li data-i="u2">Strict compliance with technical files</li>
+     <li data-i="u3">Respect of the measurement chart according to the requested conformations</li>
+     <li data-i="u4">Tailored manufacturing</li>
+     <li data-i="u5">Personalization</li>
     </ul>
    </div>
    <div class="pic"><img src="assets/sewing.webp" alt="Operator assembling a garment at a sewing station" loading="lazy" width="1000" height="667"></div>
@@ -420,24 +427,24 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
 <section class="band" id="equipment">
  <div class="wrap">
   <div class="head">
-   <div class="chip rv"><i></i>Our equipment</div>
-   <h2 class="rv">A fully equipped <span class="gt">production site</span></h2>
+   <div class="chip rv"><i></i><span data-i="e0">Our equipment</span></div>
+   <h2 class="rv" data-i="e1">A fully equipped <span class="gt">production site</span></h2>
   </div>
   <div class="eq">
-   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="550">550</span></div><span>Stitcher machines</span><div class="meter"><i style="--w:100%"></i></div></div>
-   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="220">220</span></div><span>Specialized machines</span><div class="meter"><i style="--w:40%"></i></div></div>
-   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="98">98</span></div><span>Ironing boards</span><div class="meter"><i style="--w:18%"></i></div></div>
-   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="87">87</span></div><span>Ironing presses</span><div class="meter"><i style="--w:16%"></i></div></div>
-   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="45">45</span></div><span>Overlockers</span><div class="meter"><i style="--w:8%"></i></div></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="550">550</span></div><span data-i="e2">Stitcher machines</span><div class="meter"><i style="--w:100%"></i></div></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="220">220</span></div><span data-i="e3">Specialized machines</span><div class="meter"><i style="--w:40%"></i></div></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="98">98</span></div><span data-i="e4">Ironing boards</span><div class="meter"><i style="--w:18%"></i></div></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="87">87</span></div><span data-i="e5">Ironing presses</span><div class="meter"><i style="--w:16%"></i></div></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="45">45</span></div><span data-i="e6">Overlockers</span><div class="meter"><i style="--w:8%"></i></div></div>
   </div>
   <div class="cut">
-   <div class="glass hl rv"><div class="ico" style="margin:0;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><h3>Automated cutting system</h3></div>
-   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="3">3</span></div><span>Automatic cuts</span></div>
-   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="4">4</span></div><span>Automated quilting trolleys</span></div>
+   <div class="glass hl rv"><div class="ico" style="margin:0;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><h3 data-i="e7">Automated cutting system</h3></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="3">3</span></div><span data-i="e8">Automatic cuts</span></div>
+   <div class="glass spot rv"><div class="num"><span class="cnt" data-to="4">4</span></div><span data-i="e9">Automated quilting trolleys</span></div>
   </div>
   <div class="glass audit rv">
    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v4H9z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
-   <div><h3>Audit</h3><p>We are periodically examined by global offices that are recognized worldwide in our field.</p></div>
+   <div><h3>Audit</h3><p data-i="ea">We are periodically examined by global offices that are recognized worldwide in our field.</p></div>
   </div>
  </div>
 </section>
@@ -445,8 +452,8 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
 <section class="band" id="references">
  <div class="wrap">
   <div class="head">
-   <div class="chip rv"><i></i>Our references</div>
-   <h2 class="rv">Trusted by <span class="gt">European</span> brands and retailers</h2>
+   <div class="chip rv"><i></i><span data-i="n3">Our references</span></div>
+   <h2 class="rv" data-i="f0">Trusted by <span class="gt">European</span> brands and retailers</h2>
   </div>
   <div class="refs">
    <div class="glass map rv"><img src="assets/europe.webp" alt="Map of Europe highlighting the UK, Belgium, Germany, France, Spain and Italy" loading="lazy" width="810" height="577"></div>
@@ -460,20 +467,20 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
   <div class="glass cta rv">
    <div class="cg">
     <div>
-     <div class="chip"><i></i>Contact us</div>
-     <h2>Let’s talk about <span class="gt">your next collection</span></h2>
-     <p class="lead" style="margin-top:20px">Two One Clothing is located in Casablanca, in Morocco’s largest industrial zone, near the port, airport and highways.</p>
-     <p style="color:var(--muted)">The city is a 2-hour flight from the main European capitals, and is equipped with high-quality infrastructure: roads, highways, hotels, restaurants…</p>
+     <div class="chip"><i></i><span data-i="k0">Contact us</span></div>
+     <h2 data-i="k1">Let’s talk about <span class="gt">your next collection</span></h2>
+     <p class="lead" style="margin-top:20px" data-i="k2">Two One Clothing is located in Casablanca, in Morocco’s largest industrial zone, near the port, airport and highways.</p>
+     <p style="color:var(--muted)" data-i="k3">The city is a 2-hour flight from the main European capitals, and is equipped with high-quality infrastructure: roads, highways, hotels, restaurants…</p>
      <div class="btns" style="margin-top:28px">
-      <a class="btn b1" href="mailto:morad.twone@gmail.com">Email us</a>
-      <a class="btn b2" href="https://www.google.com/maps/search/?api=1&amp;query=33.559487,-7.603" target="_blank" rel="noopener">Open in Google Maps</a>
+      <a class="btn b1" href="mailto:morad.twone@gmail.com" data-i="k4">Email us</a>
+      <a class="btn b2" href="https://www.google.com/maps/search/?api=1&amp;query=33.559487,-7.603" target="_blank" rel="noopener" data-i="k5">Open in Google Maps</a>
      </div>
     </div>
     <div class="cinfo">
-     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><dl><dt>Email</dt><dd><span class="mgr">Mourad Achouak, Manager</span><br><a href="mailto:morad.twone@gmail.com">morad.twone@gmail.com</a></dd></dl></div>
-     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><dl><dt>Phone</dt><dd><a class="nw" href="tel:+212522673777">212 (0) 522 67 37 77</a><br><span class="nw">212 (0) 522 67 43 68 / 69</span><br><a class="nw" href="tel:+212522674369">212 (0) 522 67 43 69</a></dd></dl></div>
+     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><dl><dt>Email</dt><dd><span class="mgr" data-i="k8">Mourad Achouak, Manager</span><br><a href="mailto:morad.twone@gmail.com">morad.twone@gmail.com</a></dd></dl></div>
+     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><dl><dt data-i="k6">Phone</dt><dd><a class="nw" href="tel:+212522673777">212 (0) 522 67 37 77</a><br><span class="nw">212 (0) 522 67 43 68 / 69</span><br><a class="nw" href="tel:+212522674369">212 (0) 522 67 43 69</a></dd></dl></div>
      <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><dl><dt>Mobile</dt><dd><a class="nw" href="tel:+212661312192">212 (0) 661 31 21 92</a></dd></dl></div>
-     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><dl><dt>Address</dt><dd>Lotissement SNCI N 51, Q.I. Est, Aïn Sebaâ<br>20590 Casablanca, Maroc</dd></dl></div>
+     <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><dl><dt data-i="k7">Address</dt><dd>Lotissement SNCI N 51, Q.I. Est, Aïn Sebaâ<br>20590 Casablanca, Maroc</dd></dl></div>
     </div>
    </div>
   </div>
@@ -481,7 +488,7 @@ footer img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.8}
 </section>
 </main>
 
-<footer><div class="wrap"><img src="assets/logo.png" alt="Two One Clothing" width="228" height="82" loading="lazy"><span>© 2025 Two One Clothing. All rights reserved.</span><span>Casablanca, Morocco</span></div></footer>
+<footer><div class="wrap"><img src="assets/logo.png" alt="Two One Clothing" width="228" height="82" loading="lazy"><span data-i="z1">© 2025 Two One Clothing. All rights reserved.</span><span data-i="z2">Casablanca, Morocco</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -509,15 +516,71 @@ const secIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)link
 // spotlight follows the pointer on glass cards
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
 
+
+const FR={
+title:"Two One Clothing — Fabricant de vêtements pour homme à Casablanca",
+desc:"Two One Clothing — fabrication de manteaux, vestes et pantalons pour homme à Casablanca, Maroc, depuis 2000. Prêt-à-porter et vêtements d’image pour les marques européennes.",
+h1:"Fleuron de l’industrie du textile en Afrique",
+n1:"Qui sommes-nous",n2:"Produits &amp; équipements",n3:"Nos références",n4:"Contact",
+h0:"Casablanca, Maroc · Depuis 2000",
+h2:"Two One Clothing est spécialisée dans la fabrication de manteaux, vestes et pantalons pour homme et se positionne sur le segment moyen et haut de gamme.",
+b1:"Contactez-nous",f1:"Vestes / jour",f2:"Homme",f3:"Pantalons / jour",
+mq:"Ils nous font confiance : grandes marques et enseignes européennes",
+a0:"Qui sommes-nous ?",a1:"Fondée en 2000 par deux anciens cadres de <span class=\"gt\">MANIC</span>",
+a2:"La société Two One Clothing a été fondée en 2000 par deux anciens cadres de la société MANIC, fleuron de l’industrie du textile en Afrique, qui ont tous deux contribué à bâtir sa réputation, l’un est ingénieur en textile et l’autre est diplômé supérieur en gestion.",
+a3:"Two One Clothing est spécialisée dans la fabrication de manteaux, vestes et pantalons pour homme et se positionne sur le segment moyen et haut de gamme. Notre expérience, notre compréhension et notre anticipation des besoins des clients, et ce depuis l’élaboration des collections à la production, nous ont permis de nous distinguer sur deux marchés :",
+m1:"Marché 1",m1t:"Le prêt-à-porter mode (fashion) pour des grandes marques et enseignes.",
+m2:"Marché 2",m2t:"Les vêtements d’image pour des leaders du marché européen et des marchés administratifs.",
+bg1:"Segment moyen &amp; haut de gamme",bg2:"Manteaux, vestes &amp; pantalons pour homme",
+p0:"Notre métier",p1:"homme",p2:"Produits structurés et non structurés",p3:"Typologie des produits : veste, costume, manteau.",
+pj:"Veste",ps:"Costume",pc:"Manteau",
+r0:"Typologie de production",r1:"De la façon aux <span class=\"gt\">produits finis</span>",s1:"Façon",s2:"Produits finis",s3:"Cotraitance",r2:"Capacité de production",
+c1:"vestes / jour",c2:"3 lignes de production",c3:"pantalons / jour",c4:"2 lignes de production",
+v0:"Nos valeurs",v1:"Des valeurs qui ont gagné la confiance de <span class=\"gt\">grands groupes européens</span>",
+v2:"Grâce à ces valeurs, nous avons pu gagner la confiance de grands groupes européens, et ainsi devenir leader dans notre segment de marché.",
+v3:"La qualité et la conformité des produits",v4:"La formation continue et la qualification du personnel",v5:"La fidélisation et la satisfaction des clients",v6:"Le respect des normes sociales, environnementales et de sécurité",
+t0:"Nos atouts",t1:"Livrer dans les délais, selon vos exigences",
+t2:"Flexibilité de nos lignes de production",t3:"Rapidité dans la réalisation des échantillons et des collections",t4:"Respect des dossiers techniques",t5:"Savoir-faire de nos équipes",t6:"Réponse et anticipation des exigences et attentes du client",
+w0:"Prêt-à-porter",w1:"Veste structurée et déstructurée, <span class=\"gt\">manteau</span>",w2:"Style",w3:"Patronage",w4:"Site de production",w5:"Logistique",
+u0:"Vêtement d’image",u1:"Des uniformes conformes à vos dossiers techniques",u2:"Respect strict des dossiers techniques",u3:"Respect du tableau de mesure selon les conformations demandées",u4:"Fabrication du sur-mesure",u5:"Personnalisation",
+e0:"Notre équipement",e1:"Un site de production <span class=\"gt\">entièrement équipé</span>",
+e2:"Machines à coudre",e3:"Machines spécialisées",e4:"Tables à repasser",e5:"Presses à repasser",e6:"Surjeteuses",e7:"Système de coupe automatisé",e8:"Coupes automatiques",e9:"Chariots matelasseurs automatisés",
+ea:"Nous sommes audités périodiquement par des bureaux reconnus mondialement dans notre domaine.",
+f0:"La confiance des grandes marques <span class=\"gt\">européennes</span>",
+k0:"Contact",k1:"Parlons de <span class=\"gt\">votre prochaine collection</span>",
+k2:"Two One Clothing est implantée à Casablanca, dans la plus grande zone industrielle du Maroc, à proximité du port, de l’aéroport et des voies rapides.",
+k3:"La ville se trouve à 2 heures de vol des principales capitales européennes, et est dotée d’infrastructures de grande qualité : routes, autoroutes, hôtels, restaurants…",
+k4:"Nous écrire",k5:"Ouvrir dans Google Maps",k6:"Tél.",k7:"Adresse",k8:"Mourad Achouak, Gérant",
+z1:"© 2025 Two One Clothing. Tous droits réservés.",z2:"Casablanca, Maroc"
+};
+// language: saved choice, else the browser's preferred languages
+const els=[...document.querySelectorAll('[data-i]')];
+els.forEach(e=>e._en=e.innerHTML);
+const h1=document.getElementById('h1');h1._en=h1.textContent;
+const metaD=document.querySelector('meta[name=description]');const EN={title:document.title,desc:metaD.content};
+let store=null;try{store=localStorage}catch(e){}
+const pick=()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='fr'||q==='en')return q;
+ const sv=store&&store.getItem('lang');if(sv==='fr'||sv==='en')return sv;
+ for(const l of (navigator.languages||[navigator.language||'en'])){const c=(l||'').slice(0,2).toLowerCase();if(c==='fr')return 'fr';if(c==='en')return 'en'}return 'en'};
+let lang=pick();
+const fmt=n=>Math.round(n).toLocaleString(lang==='fr'?'fr-FR':'en-US').replace(/[\u202f\u00a0]/g,'\u00a0');
+const splitH1=t=>{h1.setAttribute('aria-label',t);h1.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ')};
+let animated=false;
+const apply=l=>{lang=l;const fr=l==='fr';
+ document.documentElement.lang=l;document.title=fr?FR.title:EN.title;metaD.content=fr?FR.desc:EN.desc;
+ els.forEach(e=>{const k=e.dataset.i;e.innerHTML=fr&&FR[k]!=null?FR[k]:e._en});
+ const t=fr?FR.h1:h1._en;if(animated)splitH1(t);else h1.textContent=t;
+ document.querySelectorAll('.cnt').forEach(el=>{if(el.dataset.done||!animated)el.textContent=fmt(+el.dataset.to)});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ menu.setAttribute('aria-label',fr?'Menu':'Menu');};
+apply(lang);
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===lang)return;try{store&&store.setItem('lang',b.dataset.l)}catch(x){}apply(b.dataset.l)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt=n=>Math.round(n).toLocaleString('en-US');
 
 if(window.gsap&&window.ScrollTrigger&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
  // headline word reveal
- const h1=document.getElementById('h1');
- h1.setAttribute('aria-label',h1.textContent);
- h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
+ animated=true;splitH1(h1.textContent);
  const tl=gsap.timeline({defaults:{ease:'expo.out'}});
  tl.from('#h1 .w>span',{yPercent:110,duration:1.1,stagger:.06})
    .from('.hero .hi',{opacity:0,y:24,duration:.9,stagger:.1},'-=.8')
@@ -540,7 +603,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
 
  // counters
  document.querySelectorAll('.cnt').forEach(el=>{const to=+el.dataset.to,o={v:0};
-  ScrollTrigger.create({trigger:el,start:'top 95%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:to>50?2:1.2,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v)})})});
+  ScrollTrigger.create({trigger:el,start:'top 95%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:to>50?2:1.2,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v),onComplete:()=>el.dataset.done=1})})});
 }
 }
 </script>
