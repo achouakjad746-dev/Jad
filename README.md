@@ -61,3 +61,7 @@ Keys: `q`/`Esc` quits, `p` pauses and `s` saves a snapshot.
 | `--headless` | off | Print predictions only, with no window |
 
 The Python version uses a CUDA GPU automatically if one is available.
+
+## Factory monitor
+
+[`factory/`](factory/) connects to CCTV cameras (RTSP) and gives a password-protected dashboard with station activity, exit alerts with video clips, and restricted-area alerts. It does not use face recognition. See [`factory/README.md`](factory/README.md).
